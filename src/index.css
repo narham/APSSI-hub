@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+
+  --color-apssi-navy: #0A1F3C;
+  --color-apssi-dark-blue: #102D5E;
+  --color-apssi-green: #00C853;
+  --color-apssi-red: #FF1744;
+  
+  --color-glass-bg: rgba(255, 255, 255, 0.08);
+  
+  --radius-apssi: 8px;
+}
+
+@layer base {
+  body {
+    @apply bg-apssi-navy text-slate-100 font-sans antialiased selection:bg-apssi-green/30;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-wider;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass-bg backdrop-blur-xl border border-white/10 shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)];
+  }
+
+  .reflection-overlay {
+    @apply absolute inset-0 pointer-events-none bg-gradient-to-br from-white/5 to-transparent opacity-50;
+  }
+
+  .neon-glow-green {
+    @apply border-apssi-green/50 shadow-[0_0_15px_rgba(0,200,83,0.2),inset_0_0_5px_rgba(0,200,83,0.1)];
+  }
+
+  .neon-glow-red {
+    @apply border-apssi-red/50 shadow-[0_0_15px_rgba(255,23,68,0.2),inset_0_0_5px_rgba(255,23,68,0.1)];
+  }
+
+  .btn-apssi-primary {
+    @apply font-display uppercase tracking-widest px-6 py-3 transition-all duration-300 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 rounded-sm;
+    @apply bg-apssi-red text-white hover:bg-red-600 hover:shadow-[0_0_20px_rgba(255,23,68,0.4)];
+  }
+
+  .btn-apssi-outline {
+    @apply font-display uppercase tracking-widest px-6 py-3 transition-all duration-300 active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 rounded-sm;
+    @apply border border-apssi-red text-apssi-red hover:bg-apssi-red hover:text-white;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-apssi-navy;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-apssi-dark-blue rounded-full;
+}

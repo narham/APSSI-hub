@@ -1,0 +1,7 @@
+{
+  "name": "APSSI CONNECT",
+  "description": "National Youth Football Competition Player Registration & Scouting Platform for KU-12 APSSI competition ecosystem.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
